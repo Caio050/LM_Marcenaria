@@ -12,6 +12,9 @@ export default function Cadastro() {
   });
   const navigate = useNavigate();
 
+  // URL do seu Back-end no Render
+  const API_URL = "https://lm-marcenaria.onrender.com";
+
   const handleCadastro = async (e) => {
     e.preventDefault();
 
@@ -21,10 +24,10 @@ export default function Cadastro() {
     }
 
     try {
-      const response = await fetch('http://localhost:3001/cadastro', {
+      // Chamada para o endpoint de cadastro no Render
+      const response = await fetch(`${API_URL}/cadastro`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        // Enviamos apenas o necessário. O Back-end decide se é admin pela senha.
         body: JSON.stringify({
           nome: dados.nome,
           whatsapp: dados.whatsapp,

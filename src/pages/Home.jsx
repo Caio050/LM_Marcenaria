@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate, Link } from 'react-router-dom'; // Adicionado Link
+import { useNavigate, Link } from 'react-router-dom';
 import Swal from 'sweetalert2';
 
 export default function Home() {
@@ -10,16 +10,21 @@ export default function Home() {
   const [menuAberto, setMenuAberto] = useState(false);
   const menuRef = useRef();
 
+  // URL do seu Back-end no Render
+  const API_URL = "https://lm-marcenaria.onrender.com";
+
   useEffect(() => {
     const userGuardado = localStorage.getItem('lm_user');
     if (userGuardado) setUsuario(JSON.parse(userGuardado));
 
-    fetch('http://localhost:3001/produtos')
+    // Chamada para buscar produtos no Render
+    fetch(`${API_URL}/produtos`)
       .then(res => res.json())
       .then(data => setProdutos(data))
       .catch(err => console.error("Erro ao carregar produtos:", err));
 
-    fetch('http://localhost:3001/config/whatsapp_empresa')
+    // Chamada para buscar configuração do WhatsApp no Render
+    fetch(`${API_URL}/config/whatsapp_empresa`)
       .then(res => res.json())
       .then(data => {
         if (data && data.valor) setWhatsappEmpresa(data.valor);
@@ -130,12 +135,10 @@ export default function Home() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {produtos.length > 0 ? (
             produtos.map((p) => {
-              // Pegar apenas a primeira imagem para o card
               const primeiraImg = p.img ? p.img.split(',')[0].trim() : '';
 
               return (
                 <div key={p.id} className="bg-white rounded-3xl shadow-sm border border-stone-200 overflow-hidden group flex flex-col hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
-                  {/* LINK NA IMAGEM */}
                   <Link to={`/produto/${p.id}`} className="overflow-hidden h-64 relative block">
                     <img src={primeiraImg} alt={p.nome} className="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
                     <div className="absolute top-4 left-4">
@@ -144,7 +147,6 @@ export default function Home() {
                   </Link>
                   
                   <div className="p-6 flex-grow flex flex-col">
-                    {/* LINK NO TÍTULO */}
                     <Link to={`/produto/${p.id}`}>
                       <h4 className="text-xl font-black text-stone-800 mb-2 uppercase tracking-tight leading-tight hover:text-amber-600 transition-colors">
                         {p.nome}

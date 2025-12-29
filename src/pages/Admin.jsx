@@ -29,18 +29,18 @@ export default function Admin() {
   }, [navigate]);
 
   const carregarDados = () => {
-    fetch('http://localhost:3001/produtos').then(r => r.json()).then(setProdutos);
-    fetch('http://localhost:3001/pedidos').then(r => r.json()).then(setPedidos);
+    fetch('https://lm-marcenaria.onrender.com').then(r => r.json()).then(setProdutos);
+    fetch('https://lm-marcenaria.onrender.com').then(r => r.json()).then(setPedidos);
   };
 
   const buscarWhatsApp = () => {
-    fetch('http://localhost:3001/config/whatsapp_empresa')
+    fetch('https://lm-marcenaria.onrender.com')
       .then(r => r.json())
       .then(data => setWhatsappAtual(data.valor || ''));
   };
 
   const atualizarWhatsApp = async () => {
-    await fetch('http://localhost:3001/config/update', {
+    await fetch('https://lm-marcenaria.onrender.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chave: 'whatsapp_empresa', novoValor: whatsappAtual })
@@ -50,7 +50,7 @@ export default function Admin() {
   };
 
   const editarProduto = async (id, dadosEditados) => {
-    await fetch(`http://localhost:3001/produtos/${id}`, {
+    await fetch(`https://lm-marcenaria.onrender.com/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dadosEditados)
@@ -60,7 +60,7 @@ export default function Admin() {
 
   // --- NOVA FUNÇÃO: EDITAR PEDIDO ---
   const editarPedido = async (id, dadosEditados) => {
-    await fetch(`http://localhost:3001/pedidos/${id}`, {
+    await fetch(`https://lm-marcenaria.onrender.com/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dadosEditados)
@@ -70,7 +70,7 @@ export default function Admin() {
 
   const addProduto = async (e) => {
     e.preventDefault();
-    await fetch('http://localhost:3001/produtos', {
+    await fetch('https://lm-marcenaria.onrender.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(novoProd)
@@ -82,7 +82,7 @@ export default function Admin() {
 
   const addPedido = async (e) => {
     e.preventDefault();
-    await fetch('http://localhost:3001/pedidos', {
+    await fetch('https://lm-marcenaria.onrender.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(novoPed)
@@ -93,7 +93,7 @@ export default function Admin() {
   };
 
   const mudarStatus = async (id, novoStatus) => {
-    await fetch(`http://localhost:3001/pedidos/${id}`, {
+    await fetch(`https://lm-marcenaria.onrender.com/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status: novoStatus })
@@ -114,7 +114,7 @@ export default function Admin() {
     });
 
     if (resultado.isConfirmed) {
-      await fetch(`http://localhost:3001/pedidos/${id}`, { method: 'DELETE' });
+      await fetch(`https://lm-marcenaria.onrender.com/${id}`, { method: 'DELETE' });
       Swal.fire('Deletado!', 'O pedido foi removido.', 'success');
       carregarDados();
     }

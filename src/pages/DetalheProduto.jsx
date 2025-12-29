@@ -8,7 +8,7 @@ export default function DetalheProduto() {
   const [imagemPrincipal, setImagemPrincipal] = useState('');
 
   useEffect(() => {
-    fetch(`http://localhost:3001/produtos/${id}`)
+    fetch(`https://lm-marcenaria.onrender.com/produtos/${id}`)
       .then(r => r.json())
       .then(data => {
         setProduto(data);

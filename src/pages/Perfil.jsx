@@ -26,7 +26,7 @@ export default function Perfil() {
   const salvar = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch(`http://localhost:3001/perfil/${userId}`, {
+      const res = await fetch(`https://lm-marcenaria.onrender.com/perfil/${userId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nome, whatsapp })
